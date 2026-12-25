@@ -1,0 +1,17 @@
+{
+  "name": "英语读写速刷 · 大学英语读写期末",
+  "short_name": "英语读写速刷",
+  "description": "大学英语读写期末手机刷题：6 篇翻译逐句修订与挖空、15 篇总—分—总写作范文与计时练习、27 条阅读口诀与 35 道仿真训练。",
+  "lang": "zh-CN",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f4efe4",
+  "theme_color": "#1f4d46",
+  "icons": [
+    { "src": "assets/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "assets/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
