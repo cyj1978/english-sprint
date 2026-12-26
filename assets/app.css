@@ -397,6 +397,15 @@ html[data-theme="dark"] .map-progress { background: rgba(255, 255, 255, .09); }
 .trans-progress-line { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin: 8px 0 12px; font-size: .78rem; color: var(--ink-2); }
 .trans-progress-line b { color: var(--ink); }
 .source-card { background: var(--card-2); }
+.sources-card { margin-top: 12px; padding: 0; overflow: hidden; }
+.sources-card > summary { list-style: none; cursor: pointer; display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 14px; }
+.sources-card > summary::-webkit-details-marker { display: none; }
+.sources-card > summary .small-note { margin-left: auto; white-space: nowrap; }
+.source-list { list-style: none; margin: 0; padding: 0 14px 12px; }
+.source-list li { padding: 9px 0 0; margin-top: 8px; border-top: 1px dashed var(--line); }
+.source-head { display: flex; align-items: flex-start; gap: 7px; flex-wrap: wrap; font-size: .8rem; line-height: 1.55; }
+.source-head a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; overflow-wrap: anywhere; }
+.source-list .small-note { margin-top: 4px; }
 .zh-text { margin: 0; font-size: .96rem; line-height: 1.9; color: var(--ink); }
 .en-card .en-text { font-family: var(--serif-en); font-size: 1.05rem; line-height: 1.95; margin: 0; color: var(--ink); letter-spacing: .002em; }
 .trans-foot { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 12px; padding-top: 10px; border-top: 1px dashed var(--line); font-size: .72rem; color: var(--ink-3); }

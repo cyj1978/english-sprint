@@ -486,6 +486,19 @@ function masterTransBtn(t) {
   return `<button class="master-btn${done ? ' done' : ''}" type="button" data-action="trans-master" data-id="${t.id}">${done ? '✓ 已掌握这篇（点击取消）' : '标记为已掌握'}</button>`;
 }
 
+function sourcesBlock(sources, title = '权威参考与来源核对') {
+  if (!Array.isArray(sources) || !sources.length) return '';
+  return `<details class="card sources-card">
+    <summary><span class="card-kicker" style="margin:0">${esc(title)}</span><span class="small-note">${sources.length} 个来源 · 点击展开</span></summary>
+    <ul class="source-list">
+      ${sources.map(s => `<li>
+        <div class="source-head"><span class="tag ${String(s.kind || '').indexOf('官方') === 0 ? 'tag-accent' : 'tag-blue'}">${esc(s.kind)}</span>${s.url ? `<a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.label)} ↗</a>` : `<b>${esc(s.label)}</b>`}</div>
+        ${s.note ? `<p class="small-note">${esc(s.note)}</p>` : ''}
+      </li>`).join('')}
+    </ul>
+  </details>`;
+}
+
 function transDetailView() {
   const t = findTrans(route.id);
   if (!t) return notFoundView('没有找到这篇翻译。', '#/trans', '返回翻译列表');
@@ -581,6 +594,7 @@ function transDetailView() {
   </div>
   ${segTabs(TRANS_TABS, tab, '翻译学习步骤')}
   ${body}
+  ${sourcesBlock(t.sources, '权威参考与来源核对')}
   <div class="prev-next">
     ${prev ? `<a href="#/trans/${prev.id}"><span>上一篇</span>${pad2(prev.no)} · ${esc(prev.title)}</a>` : ''}
     ${next ? `<a class="next" href="#/trans/${next.id}"><span>下一篇</span>${pad2(next.no)} · ${esc(next.title)}</a>` : ''}

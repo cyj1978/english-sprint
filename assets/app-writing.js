@@ -420,6 +420,7 @@ function topicDetailView() {
   <p class="small-note" style="margin-top:10px">说明：范文为原创参考，不是官方唯一答案。考场上可替换例子与词块，但请保留“总—分—总”结构、清晰立场和正确语法。${
     t.year === '2026.12' ? ' 本题为 2026 年 12 月四级写作考后回忆版，英文题干为整理转写。' : ''
   }</p>
+  ${sourcesBlock(t.sources, '权威参考与来源核对')}
   <div class="prev-next">
     ${prev ? `<a href="#/writing/topic/${prev.id}"><span>上一篇</span>${esc(prev.year)} · ${esc(prev.title)}</a>` : ''}
     ${next ? `<a class="next" href="#/writing/topic/${next.id}"><span>下一篇</span>${esc(next.year)} · ${esc(next.title)}</a>` : ''}
