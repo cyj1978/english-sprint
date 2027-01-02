@@ -1,6 +1,6 @@
 /* 英语读写速刷 · Service Worker（离线壳缓存）
    策略：页面导航 network-first（断网回退缓存）；静态资源 stale-while-revalidate。 */
-const VERSION = 'english-sprint-v1.0.2';
+const VERSION = 'english-sprint-v1.0.3';
 const SHELL = [
   './',
   './index.html',

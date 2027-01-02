@@ -340,7 +340,7 @@ function homeView() {
       <div class="hero-watermark" aria-hidden="true">Aa</div>
       <div class="eyebrow">COLLEGE ENGLISH · FINAL SPRINT</div>
       <h1>读写期末，<br><em>稳稳拿分</em></h1>
-      <p class="hero-lead">6 篇翻译逐句修订 · 15 篇写作范文 · 27 条阅读口诀 · 35 道仿真训练。手机随时刷，离线也能用。</p>
+      <p class="hero-lead">6 篇翻译逐句修订 · 15 篇写作范文 · 27 条阅读口诀 · ${s.drillMax} 道仿真训练（含 AI 双验证补充题）。手机随时刷，离线也能用。</p>
       <div class="hero-actions">
         <a class="btn btn-light" href="${esc(primaryHref)}">${primaryLabel} ${svgIcon('arrow')}</a>
         <a class="btn btn-ghost-light" href="#/reading?tab=drills">刷一组仿真题</a>
@@ -357,7 +357,7 @@ function homeView() {
     <div><b>${T.length}</b><span>翻译篇目</span></div>
     <div><b>${TOPICS.length}</b><span>写作真题</span></div>
     <div><b>${FORMULAS.length}</b><span>阅读口诀</span></div>
-    <div><b>35</b><span>仿真题量</span></div>
+    <div><b>${s.drillMax}</b><span>仿真题量</span></div>
   </div>
 
   <section class="section">
@@ -380,7 +380,7 @@ function homeView() {
       <a class="map-card map-read" href="#/reading">
         <div class="map-no">03 · READING</div>
         <h3>阅读 27 口诀</h3>
-        <p>15选10、信息匹配、仔细阅读口诀，配 4 种技巧与 35 题仿真。</p>
+        <p>15选10、信息匹配、仔细阅读口诀，配 4 种技巧与 ${s.drillMax} 题仿真（含 AI 补充选择题）。</p>
         <div class="map-progress"><i style="width:${s.pctFormulas}%"></i></div>
         <div class="map-foot"><span>已掌握 ${s.formulasDone} / ${FORMULAS.length} · 仿真 ${s.drillsDone} / ${DRILLS.length}</span><span class="map-go">去刷 →</span></div>
       </a>
@@ -410,7 +410,7 @@ function homeView() {
         <div class="road-day"><small>DAY</small><b>3</b></div>
         <div class="road-body">
           <h3>阅读：口诀定位 + 仿真验证</h3>
-          <p>27 条口诀先默写答案串，再记谐音；然后做 5 组仿真题（35 题），每道错题回读原文定位句，弄清是“偷换对象”还是“过度推理”。</p>
+          <p>27 条口诀先默写答案串，再记谐音；然后做 ${DRILLS.length} 组仿真题（${s.drillMax} 题，含 AI 补充组），每道错题回读原文定位句，弄清是“偷换对象”还是“过度推理”。</p>
           <a href="#/reading">进入阅读模块 →</a>
         </div>
       </div>

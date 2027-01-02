@@ -1,21 +1,27 @@
 /* ============================================================
-   阅读：27 条口诀、技巧、35 题原创仿真、教材导览
+   阅读：27 条口诀、技巧、原创仿真 + AI 补充题、教材导览
    ============================================================ */
 'use strict';
 
 function readingView() {
   const tab = ['formulas', 'skills', 'drills', 'units'].includes(route.tab) ? route.tab : 'formulas';
+  const drillQTotal = DRILLS.reduce((n, d) => n + drillTotal(d), 0);
+  const drillOrigGroups = DRILLS.filter(d => !d.aiGenerated).length;
+  const drillAiGroups = DRILLS.length - drillOrigGroups;
+  const drillIntro = `${DRILLS.length} 组共 ${drillQTotal} 题仿真训练：原创 ${drillOrigGroups} 组为 15选10 两篇、信息匹配一篇、仔细阅读两篇`
+    + (drillAiGroups ? `；另有 ${drillAiGroups} 组 AI 双验证补充选择题` : '')
+    + '。原创题按题型编写、AI 题经双模型验证准入，均配逐题解析，不是目标教材原书题目。';
   const intro = {
     formulas: '27 条口诀来自你提供的《英语口诀》附件：保留原关键词、答案串与谐音口诀，只规范了明显拼写。先背再默写。',
     skills: '口诀是“答案记忆”，技巧是“考场做法”。三类题型各有一套步骤，配上 6 种错误选项陷阱，做题时逐项排除。',
-    drills: '5 组 35 题原创仿真训练：15选10 两篇、信息匹配一篇、仔细阅读两篇。按题型原创编写，不是目标教材原书题目。',
+    drills: drillIntro,
     units: '东北大学出版社《新编大学英语阅读教程1》（邓超群、陈丽萍，2020）8 单元目录与主文章导览。公开渠道未获得原书全文与答案，这里只做诚实导览。'
   }[tab];
   const body = tab === 'skills' ? readingSkillsHtml()
     : tab === 'drills' ? readingDrillsHtml()
     : tab === 'units' ? readingUnitsHtml()
     : readingFormulasHtml();
-  return `${pageIntro('READING · 27 FORMULAS + 35 DRILLS', '阅读：背口诀，再用仿真题验证', intro)}
+  return `${pageIntro(`READING · 27 FORMULAS + ${drillQTotal} DRILLS`, '阅读：背口诀，再用仿真题验证', intro)}
     ${segTabs([{ id: 'formulas', label: '口诀 27' }, { id: 'skills', label: '技巧' }, { id: 'drills', label: '仿真训练' }, { id: 'units', label: '教材导览' }], tab, '阅读栏目')}
     ${body}`;
 }
@@ -204,11 +210,16 @@ function readingSkillsHtml() {
    ============================================================ */
 function readingDrillsHtml() {
   const s = getStats();
+  const origN = DRILLS.filter(d => !d.aiGenerated).length;
+  const aiN = DRILLS.length - origN;
+  const listNote = `以下共 ${DRILLS.length} 组：前 ${origN} 组为按题型原创编写的仿真题（非教材原题）`
+    + (aiN ? `；后 ${aiN} 组为 AI 生成、经本地+云端双验证准入的补充题` : '')
+    + '。每组交卷后都有逐题解析，可无限次重做，保留最佳成绩。';
   return `
   <div class="card" style="padding:14px 16px">
     <div class="progress-line" style="margin:0 0 6px"><span>已交卷 <b>${s.drillsDone}</b> / ${DRILLS.length} 组</span><span>累计最佳 <b>${s.drillBest}</b> / ${s.drillMax} 题</span></div>
     <div class="progress-bar gold"><i style="width:${s.pctDrills}%"></i></div>
-    <p class="small-note" style="margin-top:8px">以下 5 组为按题型原创编写的仿真题，不是目标教材原书题目；每组交卷后都有逐题解析，可无限次重做，保留最佳成绩。</p>
+    <p class="small-note" style="margin-top:8px">${listNote}</p>
   </div>
   <div style="margin-top:12px">
     ${DRILLS.map(d => {
@@ -218,12 +229,13 @@ function readingDrillsHtml() {
       if (st && typeof st.best === 'number') badge = `<span class="score-badge">最佳 ${st.best}/${total}</span>`;
       else if (st && !st.submitted && st.answers && Object.keys(st.answers).length) badge = '<span class="score-badge todo">进行中</span>';
       else badge = '<span class="score-badge todo">未做</span>';
-      const icon = d.type === 'cloze' ? '10空' : (d.type === 'match' ? '7题' : '4题');
-      const desc = d.type === 'cloze' ? '11 词选 10 空' : (d.type === 'match' ? 'A–G 段匹配 7 题' : '4 题单选');
+      const icon = d.type === 'cloze' ? '10空' : (d.type === 'match' ? `${d.statements.length}题` : `${d.questions.length}题`);
+      const desc = d.type === 'cloze' ? '11 词选 10 空' : (d.type === 'match' ? `A–G 段匹配 ${d.statements.length} 题` : `${d.questions.length} 题单选`);
+      const originTag = d.aiGenerated ? 'AI 双验证补充' : '原创仿真';
       return `<a class="card drill-card" href="#/reading/drill/${d.id}">
         <div class="drill-ico" aria-hidden="true">${icon}</div>
         <div class="drill-main">
-          <div class="meta-row"><span class="tag tag-gold">${esc(d.tag)}</span><span class="tag tag-plain">原创仿真</span></div>
+          <div class="meta-row"><span class="tag tag-gold">${esc(d.tag)}</span><span class="tag tag-plain">${originTag}</span></div>
           <h3>${esc(d.title)}</h3>
           <p>${esc(d.subtitle)} · ${desc}</p>
         </div>
@@ -398,7 +410,16 @@ function drillMatchHtml(d, st) {
   `;
 }
 function drillChoiceHtml(d, st) {
-  const paras = d.passage.map(p => `<p>${esc(p)}</p>`).join('');
+  const passageParas = Array.isArray(d.passage)
+    ? d.passage.map(p => `<p>${esc(p)}</p>`).join('')
+    : (typeof d.passage === 'string' && d.passage.trim() ? `<p>${esc(d.passage)}</p>` : '');
+  const passageHtml = passageParas
+    ? `<section class="card passage-card">
+    <h2 class="passage-title">${esc(d.title)}</h2>
+    <p class="passage-sub">${esc(d.subtitle)} · 仔细阅读 · ${d.aiGenerated ? 'AI 双验证补充' : '原创仿真'}</p>
+    <div class="reading-passage">${passageParas}</div>
+  </section>`
+    : '';
   const questions = d.questions.map(q => {
     const chosen = st.answers[String(q.n)];
     const right = chosen === q.answer;
@@ -413,17 +434,13 @@ function drillChoiceHtml(d, st) {
       return `<button class="${cls}" type="button" data-action="choice-select" data-q="${q.n}" data-letter="${L}"${st.submitted ? ' disabled' : ''} aria-pressed="${chosen === L}"><b>${L}</b><span>${esc(q.options[L])}</span></button>`;
     }).join('');
     return `<article class="card question-card">
-      <div class="q-head"><span class="q-no">${q.n}</span><p class="q-text">${esc(q.text)}</p></div>
+      <div class="q-head"><span class="q-no">${q.n}</span><p class="q-text">${esc(q.text).replace(/\n/g, '<br>')}</p></div>
       <div class="options" role="group" aria-label="第 ${q.n} 题选项">${opts}</div>
-      ${st.submitted ? `<div class="q-explain${right ? '' : ' bad'}"><b>${right ? '✓ 正确 · 答案 ' + q.answer : '✗ 正确答案 ' + q.answer + '（你选了 ' + esc(chosen || '未作答') + '）'}</b>${esc(q.explain)}</div>` : ''}
+      ${st.submitted ? `<div class="q-explain${right ? '' : ' bad'}"><b>${right ? '✓ 正确 · 答案 ' + q.answer : '✗ 正确答案 ' + q.answer + '（你选了 ' + esc(chosen || '未作答') + '）'}</b>${esc(q.explain).replace(/\n/g, '<br>')}</div>` : ''}
     </article>`;
   }).join('');
   return `
-  <section class="card passage-card">
-    <h2 class="passage-title">${esc(d.title)}</h2>
-    <p class="passage-sub">${esc(d.subtitle)} · 仔细阅读 · 原创仿真</p>
-    <div class="reading-passage">${paras}</div>
-  </section>
+  ${passageHtml}
   <div style="margin-top:12px">${questions}</div>
   ${drillSubmitBar(d, st, '题')}
   `;
@@ -439,7 +456,7 @@ function drillDetailView() {
   return `
   <div class="detail-top">
     <a class="back-link" href="#/reading?tab=drills">‹ 返回仿真训练</a>
-    <div class="meta-row" style="margin-top:4px"><span class="tag tag-gold">${esc(d.tag)}</span><span class="tag tag-plain">原创仿真 · 非教材原题</span></div>
+    <div class="meta-row" style="margin-top:4px"><span class="tag tag-gold">${esc(d.tag)}</span><span class="tag tag-plain">${d.aiGenerated ? 'AI 补充 · 本地+云端双验证' : '原创仿真 · 非教材原题'}</span></div>
     <h1>${esc(d.title)}</h1>
     <p>${esc(d.subtitle)}</p>
   </div>
